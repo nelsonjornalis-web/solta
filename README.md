@@ -1,2 +1,7 @@
-# solta
-SOLTA! — Aplicativo de desabafos por áudio com alteração vocal e privacidade.
+SOLTA! 0.4 beta fechada
+1. Publique firestore.rules na aba Regras do Firestore. Isso substitui as regras anteriores e bloqueia usuários não autorizados.
+2. Faça backup do GitHub. Envie index.html, app.js, community.js, sw.js, manifest.json e ícones à raiz do repositório. Não inclua gravações de terceiros.
+3. Abra o site online. Em Authentication > Usuários, identifique o UID anônimo de teste (use um navegador separado e confira horário). No Firestore crie coleção testadores, documento com esse UID e campo ativo booleano true. A existência do documento autoriza o teste; exclua para revogar.
+4. Grave conteúdo fictício, autorize e envie. Confira envios/UID/audios/ID no console. Para aprovação manual, crie documento em publicacoes com campos audio (bytes) e tag (string), sem UID. Se o console não permitir copiar bytes, será necessário um utilitário administrativo confiável ainda não incluído. Não publique gravações reais antes disso.
+5. Para retirar publicação aprovada, administrador exclui documento público e respectivas subcoleções. Excluir envio não exclui cópia aprovada. Reações e denúncias são registradas sem contagem pública.
+Limitações: não há painel administrativo próprio, validação de duração/conteúdo no servidor, proteção robusta contra abuso ou anonimato garantido. WAV mono 8 kHz, máximo 640044 bytes, alteração de velocidade e tom. Não é compressão com codec. Testar regras e navegador antes de uso real. Sem Analytics. Não habilitar faturamento.
